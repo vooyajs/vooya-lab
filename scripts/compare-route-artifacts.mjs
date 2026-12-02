@@ -43,6 +43,10 @@ try {
   const { compareRoutes } = await import(pathToFileURL(join(lab, "scripts/measure-route-artifacts.mjs")).href);
   run("pnpm", ["validate:cases"], lab);
   for (const [mode, config] of [["aggregate", "vite.config.ts"], ["isolated", "vite.route-artifacts.config.ts"]]) {
+    if (mode === "isolated") {
+      // A direct import of the baseline bindings would mask a broken split build.
+      rmSync(join(lab, ".vooya/wasm"), { recursive: true });
+    }
     const out = join(directory, mode);
     run("pnpm", ["exec", "vite", "build", "--config", config, "--base", "/lab/", "--outDir", out], web);
     const report = await compareRoutes({ web, out, mode });

@@ -1,11 +1,17 @@
+import { fileURLToPath } from "node:url";
 import { vooya } from "@vooya/vite";
-import { defineConfig } from "vite";
+import { defineConfig, mergeConfig } from "vite";
 import lab, { labDependencies, labWebSysFeatures } from "./vite.config.ts";
 
 // This opt-in configuration runs against packed Core sources in a clean Lab.
 // Keep the regular application's pinned registry graph and Vite entry intact.
 export default defineConfig({
-  ...lab,
+  ...mergeConfig(lab, {
+    // The Browser Compiler's local preview mounts the Rspack summary component.
+    resolve: { alias: {
+      "../../../../.vooya/wasm": fileURLToPath(new URL("../../.vooya/artifacts/rspack/wasm", import.meta.url)),
+    } },
+  }),
   plugins: [
     ...lab.plugins!.filter(plugin => !(plugin && "name" in plugin && plugin.name === "vooya")),
     vooya({ rust: { artifacts: {

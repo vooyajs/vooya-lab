@@ -36,6 +36,8 @@ The source graph used Vooya Core `ab34020f` with Lab gallery sources at
 same six tarballs. The original case entry and dependencies were preserved
 in the aggregate build. The opt-in configuration gives each of the nine
 existing Rust cases its own Cargo build and supplies its crate dependencies.
+The Browser Compiler's local preview uses the Rspack case's component bindings.
+The experiment removes the aggregate bindings before the per-case build.
 
 | Configuration | Workflow first visit, body bytes | First switch to Bevy, additional body bytes | Gzip bytes for the two requests |
 | --- | ---: | ---: | --- |

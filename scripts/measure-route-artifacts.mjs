@@ -44,10 +44,12 @@ export async function compareRoutes({ web, out, mode }) {
     await expect(bevy.getByText("24/48", { exact: true })).toBeVisible();
     await bevy.getByRole("button", { name: "+ SPAWN" }).click();
     await expect(bevy.getByText("25/48", { exact: true })).toBeVisible();
+    let presenterWasm;
     if (mode === "isolated") {
       const manifest = JSON.parse(readFileSync(join(out, "vooya-artifacts.json"), "utf8"));
       const asset = id => manifest.artifacts.find(unit => unit.id === id);
       const workflowArtifact = asset("workflow"), bevyArtifact = asset("bevy");
+      presenterWasm = base + asset("rspack").wasm[0];
       assert.deepEqual(requests, [base + workflowArtifact.wasm[0], base + bevyArtifact.wasm[0]]);
       assert.ok(workflowArtifact.chunks.length > 0);
       for (const chunk of workflowArtifact.chunks) assert.ok(initialPaths.has(base + chunk));
@@ -73,6 +75,14 @@ export async function compareRoutes({ web, out, mode }) {
       assert.ok(responseBodySize > 0);
       return { path, browserResponseBytes: responseBodySize, bytes: buffer.length, gzip: gzipSync(buffer).length };
     }));
+    if (presenterWasm) {
+      await page.evaluate(() => { location.hash = "/experiments/browser-compiler"; });
+      await page.getByRole("button", { name: "Mount precompiled presenter" }).click();
+      const preview = page.frameLocator('iframe[title="Vooya artifact preview"]');
+      await expect(preview.getByText("Vooya Rust summary")).toBeVisible();
+      assert.ok(requests.includes(presenterWasm), "the preview must reuse the Rspack artifact");
+      assert.deepEqual(errors, []);
+    }
     return { mode, browser: browser.version(), assets };
   } finally {
     try { await browser?.close(); } finally { await server.close(); }
