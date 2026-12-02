@@ -1,6 +1,6 @@
 import { vooya } from "@vooya/vite";
 import { defineConfig } from "vite";
-import lab, { labDependencies, labWebSysFeatures } from "./vite.config";
+import lab, { labDependencies, labWebSysFeatures } from "./vite.config.ts";
 
 // This opt-in configuration runs against packed Core sources in a clean Lab.
 // Keep the regular application's pinned registry graph and Vite entry intact.

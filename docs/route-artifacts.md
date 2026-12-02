@@ -45,7 +45,13 @@ existing Rust cases its own Cargo build and supplies its crate dependencies.
 These are Rust/WASM payloads on a local preview served under `/lab/`. Full
 page transfer also includes the HTML, application JavaScript, styles and other
 assets. Gzip values describe locally compressed files. The measured preview
-delivered the uncompressed WASM response bodies.
+delivered the uncompressed WASM response bodies. Use the printed rows for a
+new checkout; independent builds can produce different hashes and byte counts.
+
+The same Vite run reported 37 seconds for the full aggregate build and 2
+minutes 17 seconds for the full per-case build. The second build compiled nine
+separate Cargo units. These timings include bundling with the local dependency
+caches available on that machine.
 
 In the per-case build the initial route fetched the Workflow artifact. Only
 after navigation did Chromium request Bevy's runtime JavaScript and WASM.
