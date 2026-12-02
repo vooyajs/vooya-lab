@@ -72,6 +72,9 @@ pnpm build
 pnpm typecheck
 ```
 
+The [route artifact comparison](docs/route-artifacts.md) runs the two real
+Workflow Replay and Bevy pages against local Vooya source tarballs.
+
 Rspack Browser and Rolldown Browser use Workers and shared WebAssembly memory,
 so they require a cross-origin-isolated deployment (`Cross-Origin-Opener-Policy`
 and `Cross-Origin-Embedder-Policy`). Each case reports that environment

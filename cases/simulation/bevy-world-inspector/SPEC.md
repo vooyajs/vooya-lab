@@ -142,6 +142,9 @@ Evidence locations:
 - production `dist/assets/vooya_app_bg-*.wasm`
 - [Vooya Discussion #104](https://github.com/vooyajs/vooya/discussions/104)
 
+See the [production route comparison](../../../docs/route-artifacts.md) for
+WASM requests when navigating between Workflow Replay and Bevy with source-built Core packages.
+
 ## Known gaps and upstream issues
 
 - Bevy ECS 0.19.1 currently requires Rust 1.95 while the resolved Vooya/Lab

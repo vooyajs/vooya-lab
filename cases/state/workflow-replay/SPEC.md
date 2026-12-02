@@ -166,6 +166,9 @@ Evidence locations:
   not exact Rust disposal counts.
 - [vooyajs/vooya#61](https://github.com/vooyajs/vooya/issues/61)
 
+See the [production route comparison](../../../docs/route-artifacts.md) for
+WASM requests when navigating between Workflow Replay and Bevy with source-built Core packages.
+
 ## Known gaps and upstream issues
 
 - The former alpha.10 snapshot narrowing and missing generated Vue hook

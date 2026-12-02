@@ -5,6 +5,23 @@ import { defineConfig } from "vite";
 
 const labRoot = fileURLToPath(new URL("../..", import.meta.url));
 
+export const labDependencies = {
+  bevy_ecs: {
+    version: "=0.18.1",
+    defaultFeatures: false,
+    features: ["std"],
+  },
+  rstar: "0.12.2",
+  regex: "=1.12.2",
+  tobj: { version: "=4.0.5", defaultFeatures: false },
+  geo: { version: "=0.33.1", defaultFeatures: false },
+  geojson: { version: "=1.0.0", defaultFeatures: false },
+  earcutr: "=0.5.0",
+  syn: { version: "=3.0.4", features: ["full", "visit", "visit-mut"] },
+  prettyplease: "=0.3.0",
+};
+export const labWebSysFeatures = ["CanvasRenderingContext2d", "DomRect", "HtmlCanvasElement", "MouseEvent", "Performance"];
+
 export default defineConfig({
   // Use the lab root as the Vite application root so every case remains inside
   // the same Vooya source-authoring boundary.
@@ -16,22 +33,8 @@ export default defineConfig({
       rust: {
         entry: "cases/lib.rs",
         sourceRoot: "cases",
-        dependencies: {
-          bevy_ecs: {
-            version: "=0.18.1",
-            defaultFeatures: false,
-            features: ["std"],
-          },
-          rstar: "0.12.2",
-          regex: "=1.12.2",
-          tobj: { version: "=4.0.5", defaultFeatures: false },
-          geo: { version: "=0.33.1", defaultFeatures: false },
-          geojson: { version: "=1.0.0", defaultFeatures: false },
-          earcutr: "=0.5.0",
-          syn: { version: "=3.0.4", features: ["full", "visit", "visit-mut"] },
-          prettyplease: "=0.3.0",
-        },
-        webSysFeatures: ["CanvasRenderingContext2d", "DomRect", "HtmlCanvasElement", "MouseEvent", "Performance"],
+        dependencies: labDependencies,
+        webSysFeatures: labWebSysFeatures,
       },
     }),
   ],
